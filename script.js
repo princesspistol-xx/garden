@@ -133,11 +133,25 @@ function toGray(colorStr, t) {
 // fr = "face radius" — all coordinates inside here are expressed as
 function drawFace(faceG, fr, mood = 0) {
   faceG.selectAll("*").remove();
-  const happy = mood < 0.35;
+  const excited = mood < 0;
+  const happy = mood >= 0 && mood < 0.35;
   const worried = mood >= 0.35 && mood < 0.7;
 
   // ── Eyes ──────────────────────────────────────────────────────
-  if (happy) {
+  if (excited) {
+    // Big wide open excited star-shine eyes
+    [-fr * 0.34, fr * 0.34].forEach((ex, i) => {
+      faceG.append("ellipse").attr("cx", ex).attr("cy", -fr * 0.22)
+        .attr("rx", fr * 0.32).attr("ry", fr * 0.38)
+        .attr("fill", "white").attr("stroke", "#1a1208").attr("stroke-width", fr * 0.09);
+      faceG.append("circle").attr("cx", ex).attr("cy", -fr * 0.20)
+        .attr("r", fr * 0.22).attr("fill", "#1a1208");
+      faceG.append("circle").attr("cx", ex + (i === 0 ? fr * 0.08 : -fr * 0.08)).attr("cy", -fr * 0.30)
+        .attr("r", fr * 0.10).attr("fill", "white");
+      faceG.append("circle").attr("cx", ex + (i === 0 ? fr * 0.18 : -fr * 0.18)).attr("cy", -fr * 0.14)
+        .attr("r", fr * 0.05).attr("fill", "white");
+    });
+  } else if (happy) {
     // Big round rubber-hose eyes with double shine highlights.
     // The two shine dots at different positions give that classic cartoon gleam.
     [-fr * 0.34, fr * 0.34].forEach((ex, i) => {
@@ -197,7 +211,24 @@ function drawFace(faceG, fr, mood = 0) {
     .attr("r", fr * 0.09).attr("fill", "#1a1208");
 
   // mouth
-  if (happy) {
+  if (excited) {
+    // Wide open excited cheer mouth
+    const mx = fr * 0.45, my1 = fr * 0.10, myCtrl = fr * 0.85, my2 = fr * 0.10;
+    faceG.append("path")
+      .attr("d", `M ${-mx} ${my1} Q 0 ${myCtrl} ${mx} ${my2} Z`)
+      .attr("fill", "#1a1208").attr("stroke", "#1a1208").attr("stroke-width", fr * 0.08)
+      .attr("stroke-linejoin", "round");
+    // a little tongue
+    faceG.append("path")
+      .attr("d", `M ${-mx * 0.5} ${my1 + (myCtrl - my1) * 0.4} Q 0 ${myCtrl * 0.9} ${mx * 0.5} ${my2 + (myCtrl - my1) * 0.4} Z`)
+      .attr("fill", "#f06292").attr("stroke", "#f06292");
+    // rosy cheeks
+    [-fr * 0.48, fr * 0.48].forEach(cx => {
+      faceG.append("ellipse").attr("cx", cx).attr("cy", fr * 0.18)
+        .attr("rx", fr * 0.22).attr("ry", fr * 0.14)
+        .attr("fill", "#f48fb1").attr("opacity", 0.70);
+    });
+  } else if (happy) {
     // Filled toothy grin: we draw the smile shape twice — once as a closed wedge
     const mx = fr * 0.40, my1 = fr * 0.22, myCtrl = fr * 0.60, my2 = fr * 0.22;
     faceG.append("path")
@@ -256,7 +287,8 @@ function startSway(node, cx, stemBaseY) {
     freq: existing ? existing.freq : 1.8,
     amp: 10,
     scale: existing ? existing.scale : 1,
-    targetScale: 1.15,
+    targetScale: 1.25,
+    ambientAmp: existing ? existing.ambientAmp : 3,
     cx, stemBaseY,
   });
   if (!rafId) rafLoop();
@@ -311,8 +343,8 @@ function rafLoop() {
     s.scale += (s.targetScale - s.scale) * 0.12;
     anyActive = true;
 
-    // rotate the whole flower group around the base of the stem (cx, stemBaseY)
-    d3.select(node).attr("transform", `rotate(${s.angle},${s.cx},${s.stemBaseY})`);
+    // rotate and scale the whole flower group around the base of the stem (cx, stemBaseY)
+    d3.select(node).attr("transform", `translate(${s.cx},${s.stemBaseY}) rotate(${s.angle}) scale(${s.scale}) translate(${-s.cx},${-s.stemBaseY})`);
   });
 
   // stop the loop entirely when nothing needs animating
@@ -378,18 +410,24 @@ function drawFlower(parent, flower, cx, stemBaseY, scale = 1, delayMs = 0) {
   centerEl.transition().delay(delayMs + 400).duration(350).attr("opacity", 1);
 
   const faceG = pg.append("g").attr("class", "flower-face");
+  let currentWilt = 0;
+  let isHovered = false;
   // setTimeout here because the face needs to appear after the center fades in
-  setTimeout(() => drawFace(faceG, FR, 0), delayMs + 450);
+  setTimeout(() => drawFace(faceG, FR, currentWilt), delayMs + 450);
 
   g.on("mouseenter", function (event) {
+    isHovered = true;
     d3.select(this).raise();
     startSway(this, cx, stemBaseY);
     showTooltip(flower, event);
+    drawFace(faceG, FR, -1);
   })
     .on("mousemove", positionTooltip)
     .on("mouseleave", function () {
+      isHovered = false;
       stopSway(this);
       hideTooltip();
+      drawFace(faceG, FR, currentWilt);
     })
     .on("click", function (event) {
       event.stopPropagation();
@@ -399,6 +437,7 @@ function drawFlower(parent, flower, cx, stemBaseY, scale = 1, delayMs = 0) {
   // updateWilt is returned so the slider section can call it externally.
   // wilt is a 0–1 value where 0 = healthy and 1 = fully wilted.
   function updateWilt(wilt) {
+    currentWilt = wilt;
     petalEls.forEach(({ el, angle, pr }) => {
       // normalize angle into 0–360 range first, then check if the petal
       const norm = ((angle % 360) + 360) % 360;
@@ -419,7 +458,7 @@ function drawFlower(parent, flower, cx, stemBaseY, scale = 1, delayMs = 0) {
       .attr("stroke", wilt > 0.4 ? "#8a7a50" : "#5a8c50"); // stem yellows past 40% wilt
     pg.transition().duration(300).attr("transform", `translate(${droopX},${droopY2})`);
     centerEl.attr("fill", toGray(colors.center, wilt * 0.55));
-    drawFace(faceG, FR, wilt); // re-draw the face for the new mood
+    drawFace(faceG, FR, isHovered ? -1 : wilt);
     leafEl.transition().duration(300)
       .attr("fill", wilt > 0.3 ? lerpColor("#5a8c50", "#c4a050", wilt) : "#5a8c50") // leaf goes from green to yellow
       .attr("opacity", 1 - wilt * 0.4);
@@ -454,13 +493,14 @@ function showTooltip(flower, event) {
 }
 
 function positionTooltip(event) {
-  const pad = 16, tw = 270, th = 295;
-  let x = event.clientX + pad, y = event.clientY - th / 2;
+  const xPad = 100, yPad = 24, tw = 270, th = 295;
+  let x = event.clientX + xPad;
+  let y = event.clientY - th / 2;
   // flip to the left side of the cursor if the tooltip would overflow the right edge
-  if (x + tw > window.innerWidth) x = event.clientX - tw - pad;
+  if (x + tw > window.innerWidth) x = event.clientX - tw - xPad;
   // clamp vertically so it never goes off the top or bottom of the viewport
-  if (y < pad) y = pad;
-  if (y + th > window.innerHeight) y = window.innerHeight - th - pad;
+  if (y < yPad) y = yPad;
+  if (y + th > window.innerHeight) y = window.innerHeight - th - yPad;
   tooltip.style.left = x + "px"; tooltip.style.top = y + "px";
 }
 
