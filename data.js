@@ -1,5 +1,4 @@
-// ─── FLOWERS DATA ────────────────────────────────────────────────────────────
-
+// Flower data
 const FLOWERS_DATA = [
   { name:"Rose", height:"60-150", longevity:"1-2", origin:"Europe, Asia", color:"Red, pink, white", climate:"Temperate", petals:"5-9", perfumes:true, medicine:true },
   { name:"Tulip", height:"20-70", longevity:"2-3", origin:"Central Asia", color:"Red, pink, white", climate:"Temperate", petals:"3-7", perfumes:false, medicine:true },

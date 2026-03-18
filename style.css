@@ -1,28 +1,24 @@
-/* ═══════════════════════════════════════════════════════════════════
-   GARDENS IN A WARMING WORLD — Retro Cartoon Botanical v4
-   ═══════════════════════════════════════════════════════════════════ */
-
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
 
 :root {
-  --cream:        #faf6f0;
-  --beige:        #f5efe0;
-  --parchment:    #ede0c8;
-  --warm-white:   #fffdf8;
-  --ink:          #1a1208;
-  --brown:        #5c3d1e;
-  --sage:         #7a8c6e;
-  --gold:         #c4922a;
-  --dusty-blue:   #7090a0;
-  --muted-red:    #a84040;
-  --retro-red:    #e8453c;
+  --cream: #faf6f0;
+  --beige: #f5efe0;
+  --parchment: #ede0c8;
+  --warm-white: #fffdf8;
+  --ink: #1a1208;
+  --brown: #5c3d1e;
+  --sage: #7a8c6e;
+  --gold: #c4922a;
+  --dusty-blue: #7090a0;
+  --muted-red: #a84040;
+  --retro-red: #e8453c;
   --retro-orange: #f4a623;
 
-  --ground-temperate:  #6b9e6b;
-  --ground-tropical:   #e07c40;
-  --ground-temp-trop:  #c4b030;
-  --ground-cold:       #6090b8;
-  --ground-desert:     #c89050;
+  --ground-temperate: #6b9e6b;
+  --ground-tropical: #e07c40;
+  --ground-temp-trop: #c4b030;
+  --ground-cold: #6090b8;
+  --ground-desert: #c89050;
 
   --border: rgba(92,61,30,0.15);
 }
@@ -67,19 +63,22 @@ section {
   padding: 80px 40px; position: relative;
 }
 
-/* Checker strip */
+/* Checker strip — the animation just shifts background-position rightward */
 .checker-strip {
   position: absolute; left: 0; right: 0; height: 16px; z-index: 3; pointer-events: none;
   background-image: repeating-linear-gradient(90deg,
     rgba(26,18,8,0.18) 0px, rgba(26,18,8,0.18) 16px,
     transparent 16px, transparent 32px);
+  animation: slideStrip 5s linear infinite;
 }
 .checker-strip.top { top: 0; }
 .checker-strip.bottom { bottom: 0; }
 
-/* ══════════════════════════════════════════════════════════════════
-   HERO
-   ══════════════════════════════════════════════════════════════════ */
+@keyframes slideStrip {
+  to { background-position: 32px 0; }
+}
+
+/* Hero section */
 #section-hero {
   background: var(--warm-white);
   background-image:
@@ -108,9 +107,25 @@ section {
   animation: scrollPulse 2s ease-in-out infinite;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   GARDEN
-   ══════════════════════════════════════════════════════════════════ */
+/* Retro Stat Cards */
+.hero-stats-container {
+  display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 28px 0 36px;
+  opacity: 0; animation: fadeUp 1s ease 1.0s forwards;
+}
+.retro-stat-card {
+  background: var(--warm-white); border: 2.5px solid var(--ink); border-radius: 12px;
+  padding: 16px 28px; box-shadow: 4px 4px 0 var(--ink);
+  text-align: center; cursor: default;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.retro-stat-card:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 6px 8px 0 var(--ink);
+}
+.retro-stat-card .rs-val { font-family: 'Fredoka One', cursive; font-size: 2.2rem; margin-bottom: 2px; }
+.retro-stat-card .rs-lbl { font-size: 0.72rem; color: var(--brown); font-family: 'Fredoka One', cursive; letter-spacing: 0.08em; }
+
+/* Garden section */
 #section-garden {
   background: #eef5e8;
   background-image:
@@ -139,9 +154,6 @@ section {
 /* Flower groups */
 .flower-group { cursor: pointer; }
 
-/* ── Hover sway: pure D3 driven, no CSS animation glitch ── */
-/* We use a JS requestAnimationFrame loop instead of CSS animation */
-
 /* Tooltip */
 #flower-tooltip {
   position: fixed; top: 0; left: 0;
@@ -151,9 +163,9 @@ section {
 }
 #flower-tooltip.visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 .tooltip-card {
-  background: var(--warm-white); border: 2.5px solid var(--ink);
-  border-radius: 16px; padding: 16px 20px; min-width: 215px; max-width: 265px;
-  box-shadow: 4px 4px 0 var(--ink); position: relative;
+  background: var(--warm-white); border: 3px solid var(--ink);
+  border-radius: 16px; padding: 18px 22px; min-width: 220px; max-width: 270px;
+  box-shadow: 6px 8px 0 var(--ink); position: relative;
 }
 .tooltip-close {
   position: absolute; top: 10px; right: 12px;
@@ -163,7 +175,6 @@ section {
   font-family: 'Fredoka One', cursive; transition: background 0.15s;
 }
 .tooltip-close:hover { background: var(--retro-red); }
-.tooltip-flower-icon { font-size: 2rem; display: block; margin-bottom: 3px; }
 .tooltip-name { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: var(--ink); margin-bottom: 3px; }
 .tooltip-climate-badge {
   display: inline-block; font-family: 'Fredoka One', cursive;
@@ -180,9 +191,7 @@ section {
 
 .hover-hint { text-align: center; font-family: 'Fredoka One', cursive; font-size: 0.82rem; color: var(--sage); margin-top: 10px; animation: gentlePulse 3s ease-in-out infinite; }
 
-/* ══════════════════════════════════════════════════════════════════
-   CHART
-   ══════════════════════════════════════════════════════════════════ */
+/* Chart section */
 #section-chart { background: var(--parchment); }
 #section-chart .content-col { max-width: 860px; }
 #section-chart h2 { font-size: clamp(1.8rem,3.5vw,2.8rem); text-align:center; margin:8px 0 12px; }
@@ -195,9 +204,7 @@ section {
 .area-fill { opacity:0.12; }
 .chart-annotation { font-family:'Nunito',sans-serif; font-style:italic; font-size:12px; fill:var(--brown); }
 
-/* ══════════════════════════════════════════════════════════════════
-   SLIDER
-   ══════════════════════════════════════════════════════════════════ */
+/* Slider section */
 #section-slider {
   background: var(--warm-white);
   background-image:
@@ -215,7 +222,7 @@ section {
 .year-anomaly.hot  { color:var(--muted-red); }
 .year-anomaly.cool { color:var(--dusty-blue); }
 
-.slider-wrapper { max-width:680px; margin:0 auto 32px; padding:0 10px; }
+.slider-wrapper { max-width:680px; width:100%; margin:0 auto 32px; padding:0 10px; }
 .slider-track-labels { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--sage); font-family:'Fredoka One',cursive; margin-bottom:8px; }
 
 #year-slider {
@@ -228,8 +235,18 @@ section {
   -webkit-appearance:none; width:24px; height:24px; border-radius:50%;
   background:var(--warm-white); border:2.5px solid var(--ink); cursor:pointer;
   box-shadow:2px 2px 0 var(--ink);
+  animation: sliderPulse 2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-#year-slider::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background:var(--warm-white); border:2.5px solid var(--ink); }
+#year-slider::-webkit-slider-thumb:active {
+  animation: none; transform: scale(1.1); box-shadow: 4px 4px 0 var(--ink);
+}
+#year-slider::-moz-range-thumb { 
+  width:24px; height:24px; border-radius:50%; background:var(--warm-white); border:2.5px solid var(--ink); 
+  animation: sliderPulse 2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#year-slider::-moz-range-thumb:active {
+  animation: none; transform: scale(1.1);
+}
 
 #slider-svg-container { width:100%; max-width:1160px; margin:0 auto; }
 #slider-svg { width:100%; overflow:visible; display:block; }
@@ -241,9 +258,7 @@ section {
 .stress-bar-fill  { height:100%; border-radius:4px; transition:width 0.6s ease; width:0%; }
 .stress-pct { width:38px; font-size:0.72rem; opacity:0.7; }
 
-/* ══════════════════════════════════════════════════════════════════
-   CONSEQUENCES
-   ══════════════════════════════════════════════════════════════════ */
+/* Consequences section */
 #section-consequences {
   background:var(--beige);
   background-image: linear-gradient(rgba(92,61,30,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(92,61,30,0.03) 1px,transparent 1px);
@@ -257,30 +272,24 @@ section {
   opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease;
 }
 .consequence-card.visible { opacity:1; transform:translateY(0); }
-.consequence-card:hover { transform:translateY(-3px); box-shadow:5px 5px 0 var(--ink); transition:box-shadow 0.15s, transform 0.15s; }
-/* ICON = emoji-style focus (no box) */
-/* ICON container */
+.consequence-card:hover { transform:translateY(-6px) rotate(-1deg); box-shadow:6px 8px 0 var(--ink); transition:box-shadow 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-color: var(--retro-red); }
 .consequence-icon {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-bottom: 12px;
-
-  /* constrain the visible area */
   width: 140px;
   height: 140px;
   margin-left: auto;
   margin-right: auto;
-
-  overflow: hidden; /* THIS is key */
+  overflow: hidden; /* clips anything outside the 140×140 box */
 }
 
 .consequence-img {
-  width: 300px;   /* make image huge */
+  width: 300px;
   height: 300px;
   object-fit: contain;
-
-  transform: scale(1.6); /* zoom into the center */
+  transform: scale(1.6); /* punches in to fill the crop window */
 }
 
 /* hover pop */
@@ -291,12 +300,15 @@ section {
 .consequence-card p { font-size:0.88rem; line-height:1.6; color:var(--brown); max-width:none; }
 .source-note { text-align:center; font-size:0.72rem; color:var(--sage); font-style:italic; margin-top:34px; }
 
-/* ══════════════════════════════════════════════════════════════════
-   ANIMATIONS
-   ══════════════════════════════════════════════════════════════════ */
+/* Animations */
 @keyframes fadeUp { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);} }
 @keyframes scrollPulse { 0%,100%{opacity:0.5;}50%{opacity:1;} }
 @keyframes gentlePulse { 0%,100%{opacity:0.5;}50%{opacity:1;} }
+@keyframes sliderPulse {
+  0%  { box-shadow: 2px 2px 0 var(--ink), 0 0 0 0 rgba(232, 69, 60, 0.6); }
+  60% { box-shadow: 2px 2px 0 var(--ink), 0 0 0 10px rgba(232, 69, 60, 0); }
+  100% { box-shadow: 2px 2px 0 var(--ink), 0 0 0 0 rgba(232, 69, 60, 0); }
+}
 
 .fade-in-section { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease; }
 .fade-in-section.is-visible { opacity:1; transform:translateY(0); }

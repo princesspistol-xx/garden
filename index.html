@@ -1,181 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gardens in a Warming World</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens in a Warming World</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
 
-<div id="flower-tooltip" role="dialog" aria-label="Flower fact sheet">
-  <div class="tooltip-card">
-    <button class="tooltip-close" aria-label="Close">✕</button>
-    <span class="tooltip-flower-icon">🌸</span>
-    <div class="tooltip-name">Rose</div>
-    <span class="tooltip-climate-badge">Temperate</span>
-    <ul class="tooltip-facts">
-      <li><span class="fact-label">Height</span><span class="fact-value fact-height">—</span></li>
-      <li><span class="fact-label">Longevity</span><span class="fact-value fact-longevity">—</span></li>
-      <li><span class="fact-label">Origin</span><span class="fact-value fact-origin">—</span></li>
-      <li><span class="fact-label">Petals</span><span class="fact-value fact-petals">—</span></li>
-      <li><span class="fact-label">Colors</span><span class="fact-value fact-color">—</span></li>
-    </ul>
-    <div class="tooltip-uses"></div>
-  </div>
-</div>
-
-<div class="scroll-container">
-
-  <!-- HERO -->
-  <section id="section-hero">
-    <div class="checker-strip top"></div>
-    <div style="max-width:700px;text-align:center;">
-      <h1 class="display-title hero-title">Gardens in a<br><em>Warming World</em></h1>
-      <p class="display-subtitle hero-subtitle">
-        From 1880 to today, global temperatures have risen by over 1.2°C.<br>
-        What does that mean for the flowers we grow?
-      </p>
-      <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:28px 0 36px;opacity:0;animation:fadeUp 1s ease 1.0s forwards;">
-        <div style="background:var(--warm-white);border:2.5px solid var(--ink);border-radius:12px;padding:14px 22px;box-shadow:3px 3px 0 var(--ink);text-align:center;">
-          <div style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--retro-red);">72</div>
-          <div style="font-size:0.72rem;color:var(--brown);font-family:'Fredoka One',cursive;letter-spacing:0.08em;">FLOWER SPECIES</div>
-        </div>
-        <div style="background:var(--warm-white);border:2.5px solid var(--ink);border-radius:12px;padding:14px 22px;box-shadow:3px 3px 0 var(--ink);text-align:center;">
-          <div style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--retro-orange);">+1.2°C</div>
-          <div style="font-size:0.72rem;color:var(--brown);font-family:'Fredoka One',cursive;letter-spacing:0.08em;">SINCE 1880</div>
-        </div>
-        <div style="background:var(--warm-white);border:2.5px solid var(--ink);border-radius:12px;padding:14px 22px;box-shadow:3px 3px 0 var(--ink);text-align:center;">
-          <div style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--ground-temperate);">5</div>
-          <div style="font-size:0.72rem;color:var(--brown);font-family:'Fredoka One',cursive;letter-spacing:0.08em;">CLIMATE ZONES</div>
-        </div>
+  <body>
+    <!-- flower tooltip -->
+    <div id="flower-tooltip" role="dialog" aria-label="Flower fact sheet">
+      <div class="tooltip-card">
+        <button class="tooltip-close" aria-label="Close">✕</button>
+        <div class="tooltip-name">Rose</div>
+        <span class="tooltip-climate-badge">Temperate</span>
+        <ul class="tooltip-facts">
+          <li><span class="fact-label">Height</span><span class="fact-value fact-height">—</span></li>
+          <li><span class="fact-label">Longevity</span><span class="fact-value fact-longevity">—</span></li>
+          <li><span class="fact-label">Origin</span><span class="fact-value fact-origin">—</span></li>
+          <li><span class="fact-label">Petals</span><span class="fact-value fact-petals">—</span></li>
+          <li><span class="fact-label">Colors</span><span class="fact-value fact-color">—</span></li>
+        </ul>
+        <div class="tooltip-uses"></div>
       </div>
     </div>
-    <div class="checker-strip bottom"></div>
-  </section>
 
-  <!-- THE GARDEN -->
-  <section id="section-garden">
-    <div class="checker-strip top"></div>
-    <div class="section-header fade-in-section">
-      <p class="section-label">The Garden</p>
-      <h2>Meet the Flowers</h2>
-      <p class="intro-text">
-        72 species grouped by climate zone — from arctic cold to scorching desert.
-        Hover any flower to open its fact sheet.
-      </p>
-    </div>
-    <div id="garden-svg-container">
-      <svg id="garden-svg"></svg>
-    </div>
-    <div class="checker-strip bottom"></div>
-  </section>
-
-  <!-- CHART -->
-  <section id="section-chart">
-    <div class="content-col fade-in-section" style="max-width:860px;">
-      <p class="section-label">The Evidence</p>
-      <h2>A Planet Growing Warmer</h2>
-      <p class="chart-intro">
-        Since 1880, global mean temperatures have risen steadily. The NASA GISS Land-Ocean
-        Temperature Index shows anomalies relative to the 1951–1980 average. By 2023 we had
-        already surpassed <strong>+1.17°C</strong> — approaching the Paris Agreement's 1.5°C threshold.
-      </p>
-      <div id="temp-chart-container"><svg id="temp-chart-svg"></svg></div>
-    </div>
-  </section>
-
-  <!-- SLIDER -->
-  <section id="section-slider">
-    <div class="checker-strip top"></div>
-    <div class="section-header fade-in-section">
-      <p class="section-label">The Impact</p>
-      <h2>Watch the Garden Change</h2>
-      <p style="text-align:center;margin:0 auto 8px;max-width:540px;font-size:0.95rem;color:var(--brown);">
-        Drag the slider through time. As temperatures rise, petals droop, stems bend,
-        and little smiles turn to frowns. Cold-climate flowers suffer first.
-      </p>
-    </div>
-    <div class="year-display fade-in-section">
-      <div class="year-number" id="year-display-number">1900</div>
-      <div class="year-anomaly" id="year-anomaly-display">−0.09°C anomaly</div>
-    </div>
-    <div class="slider-wrapper fade-in-section">
-      <div class="slider-track-labels">
-        <span>1880</span><span>1950</span><span>2000</span><span>2025</span><span>2080</span>
-      </div>
-      <input type="range" id="year-slider" min="1880" max="2080" value="1900" step="1">
-    </div>
-    <div id="slider-svg-container"><svg id="slider-svg"></svg></div>
-    <div class="stress-bar-container fade-in-section">
-      <p style="text-align:center;font-size:0.78rem;color:var(--sage);font-family:'Fredoka One',cursive;margin-bottom:8px;">Heat stress by climate type</p>
-      <div class="stress-bar-row"><span class="stress-label">Cold</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Cold" style="background:var(--ground-cold)"></div></div><span class="stress-pct" data-climate="Cold">0%</span></div>
-      <div class="stress-bar-row"><span class="stress-label">Temperate</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Temperate" style="background:var(--ground-temperate)"></div></div><span class="stress-pct" data-climate="Temperate">0%</span></div>
-      <div class="stress-bar-row"><span class="stress-label">Temp ↔ Trop</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Temperate to tropical" style="background:var(--ground-temp-trop)"></div></div><span class="stress-pct" data-climate="Temperate to tropical">0%</span></div>
-      <div class="stress-bar-row"><span class="stress-label">Tropical</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Tropical" style="background:var(--ground-tropical)"></div></div><span class="stress-pct" data-climate="Tropical">0%</span></div>
-      <div class="stress-bar-row"><span class="stress-label">Desert</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Desert" style="background:var(--ground-desert)"></div></div><span class="stress-pct" data-climate="Desert">0%</span></div>
-    </div>
-    <div class="checker-strip bottom"></div>
-  </section>
-
-  <!-- CONSEQUENCES -->
-  <section id="section-consequences">
-    <div class="content-col fade-in-section" style="max-width:900px;">
-      <p class="section-label">The Consequences</p>
-      <h2>Real Impacts on Real Gardens</h2>
-      <p style="text-align:center;margin:0 auto 8px;max-width:580px;">
-        These aren't predictions — they're already happening. Climate change is reshaping when and where flowers bloom.
-      </p>
-      <div class="consequences-grid">
-
-        <div class="consequence-card">
-          <div class="consequence-icon">
-            <img src="calendar.png" alt="Calendar" class="consequence-img">
+    <div class="scroll-container">
+      <!-- hero section -->
+      <section id="section-hero">
+        <div class="checker-strip top"></div>
+        <div style="max-width:700px;text-align:center;">
+          <h1 class="display-title hero-title">Gardens in a<br><em>Warming World</em></h1>
+          <p class="display-subtitle hero-subtitle">
+            From 1880 to today, global temperatures have risen by over 1.2°C.<br>
+            What does that mean for the flowers we grow?
+          </p>
+          <div class="hero-stats-container">
+            <div class="retro-stat-card">
+              <div class="rs-val" style="color:var(--retro-red);">72</div>
+              <div class="rs-lbl">FLOWER SPECIES</div>
+            </div>
+            <div class="retro-stat-card">
+              <div class="rs-val" style="color:var(--retro-orange);">+1.2°C</div>
+              <div class="rs-lbl">SINCE 1880</div>
+            </div>
+            <div class="retro-stat-card">
+              <div class="rs-val" style="color:var(--ground-temperate);">5</div>
+              <div class="rs-lbl">CLIMATE ZONES</div>
+            </div>
           </div>
-          <h3>Earlier Blooming</h3>
-          <p>Spring flowers across the Northern Hemisphere are blooming 6–10 days earlier than 50 years ago. Daffodils in the UK now regularly bloom in January.</p>
         </div>
+        <div class="checker-strip bottom"></div>
+      </section>
 
-        <div class="consequence-card">
-          <div class="consequence-icon">
-            <img src="chart.png" alt="Chart" class="consequence-img">
+      <!-- the garden section -->
+      <section id="section-garden">
+        <div class="checker-strip top"></div>
+        <div class="section-header fade-in-section">
+          <p class="section-label">The Garden</p>
+          <h2>Meet the Flowers</h2>
+          <p class="intro-text">
+            72 species grouped by climate zone — from arctic cold to scorching desert.
+            Hover any flower to open its fact sheet.
+          </p>
+        </div>
+        <div id="garden-svg-container">
+          <svg id="garden-svg"></svg>
+        </div>
+        <div class="checker-strip bottom"></div>
+      </section>
+
+      <!-- chart section -->
+      <section id="section-chart">
+        <div class="content-col fade-in-section" style="max-width:860px;">
+          <p class="section-label">The Evidence</p>
+          <h2>A Planet Growing Warmer</h2>
+          <p class="chart-intro">
+            Since 1880, global mean temperatures have risen steadily. The NASA GISS Land-Ocean
+            Temperature Index shows anomalies relative to the 1951-1980 average. By 2023 we had
+            already surpassed <strong>+1.17°C</strong> — approaching the Paris Agreement's 1.5°C threshold.
+          </p>
+          <div id="temp-chart-container"><svg id="temp-chart-svg"></svg></div>
+        </div>
+      </section>
+
+      <!-- slider section -->
+      <section id="section-slider">
+        <div class="checker-strip top"></div>
+        <div class="section-header fade-in-section">
+          <p class="section-label">The Impact</p>
+          <h2>Watch the Garden Change</h2>
+          <p style="text-align:center;margin:0 auto 8px;max-width:540px;font-size:0.95rem;color:var(--brown);">
+            Drag the slider through time. As temperatures rise, petals droop, stems bend,
+            and little smiles turn to frowns. Cold-climate flowers suffer first.
+          </p>
+        </div>
+        <div class="year-display fade-in-section">
+          <div class="year-number" id="year-display-number">1900</div>
+          <div class="year-anomaly" id="year-anomaly-display">-0.09°C anomaly</div>
+        </div>
+        <div class="slider-wrapper fade-in-section">
+          <div class="slider-track-labels">
+            <span>1880</span><span>1950</span><span>2000</span><span>2025</span><span>2080</span>
           </div>
-          <h3>Range Contraction</h3>
-          <p>Temperate wildflowers are losing suitable habitat as warm zones shift poleward. Alpine flowers face acute threats — nowhere higher to go.</p>
+          <input type="range" id="year-slider" min="1880" max="2080" value="1900" step="1">
         </div>
+        <div id="slider-svg-container"><svg id="slider-svg"></svg></div>
+        <div class="stress-bar-container fade-in-section">
+          <p style="text-align:center;font-size:0.78rem;color:var(--sage);font-family:'Fredoka One',cursive;margin-bottom:8px;">Heat stress by climate type</p>
+          <div class="stress-bar-row"><span class="stress-label">Cold</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Cold" style="background:var(--ground-cold)"></div></div><span class="stress-pct" data-climate="Cold">0%</span></div>
+          <div class="stress-bar-row"><span class="stress-label">Temperate</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Temperate" style="background:var(--ground-temperate)"></div></div><span class="stress-pct" data-climate="Temperate">0%</span></div>
+          <div class="stress-bar-row"><span class="stress-label">Temp ↔ Trop</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Temperate to tropical" style="background:var(--ground-temp-trop)"></div></div><span class="stress-pct" data-climate="Temperate to tropical">0%</span></div>
+          <div class="stress-bar-row"><span class="stress-label">Tropical</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Tropical" style="background:var(--ground-tropical)"></div></div><span class="stress-pct" data-climate="Tropical">0%</span></div>
+          <div class="stress-bar-row"><span class="stress-label">Desert</span><div class="stress-bar-track"><div class="stress-bar-fill" data-climate="Desert" style="background:var(--ground-desert)"></div></div><span class="stress-pct" data-climate="Desert">0%</span></div>
+        </div>
+        <div class="checker-strip bottom"></div>
+      </section>
 
-        <div class="consequence-card">
-          <div class="consequence-icon">
-            <img src="bee.png" alt="Bee" class="consequence-img">
+      <!-- consequences -->
+      <section id="section-consequences">
+        <div class="content-col fade-in-section" style="max-width:900px;">
+          <p class="section-label">The Consequences</p>
+          <h2>Real Impacts on Real Gardens</h2>
+          <p style="text-align:center;margin:0 auto 8px;max-width:580px;">
+            These aren't predictions — they're already happening. Climate change is reshaping when and where flowers bloom.
+          </p>
+          <div class="consequences-grid">
+
+            <div class="consequence-card">
+              <div class="consequence-icon">
+                <img src="calendar.png" alt="Calendar" class="consequence-img">
+              </div>
+              <h3>Earlier Blooming</h3>
+              <p>Spring flowers across the Northern Hemisphere are blooming 6-10 days earlier than 50 years ago. Daffodils in the UK now regularly bloom in January.</p>
+            </div>
+
+            <div class="consequence-card">
+              <div class="consequence-icon">
+                <img src="chart.png" alt="Chart" class="consequence-img">
+              </div>
+              <h3>Range Contraction</h3>
+              <p>Temperate wildflowers are losing suitable habitat as warm zones shift poleward. Alpine flowers face acute threats — nowhere higher to go.</p>
+            </div>
+
+            <div class="consequence-card">
+              <div class="consequence-icon">
+                <img src="bee.png" alt="Bee" class="consequence-img">
+              </div>
+              <h3>Pollinator Mismatch</h3>
+              <p>When flowers bloom earlier but pollinators haven't adjusted, synchrony breaks down — threatening both plant reproduction and bee populations.</p>
+            </div>
+
+            <div class="consequence-card">
+              <div class="consequence-icon">
+                <img src="water.png" alt="Water" class="consequence-img">
+              </div>
+              <h3>Drought Stress</h3>
+              <p>Higher temperatures mean more evaporation and more frequent droughts. Many temperate perennials that once thrived now need supplemental irrigation.</p>
+            </div>
+
+            <div class="consequence-card">
+              <div class="consequence-icon">
+                <img src="thermometer.png" alt="Thermometer" class="consequence-img">
+              </div>
+              <h3>Chilling Disruption</h3>
+              <p>Cold-climate flowers like bluebells and crocuses need a chilling period to bloom. Milder winters make these cues increasingly unreliable.</p>
+            </div>
+
           </div>
-          <h3>Pollinator Mismatch</h3>
-          <p>When flowers bloom earlier but pollinators haven't adjusted, synchrony breaks down — threatening both plant reproduction and bee populations.</p>
         </div>
-
-        <div class="consequence-card">
-          <div class="consequence-icon">
-            <img src="water.png" alt="Water" class="consequence-img">
-          </div>
-          <h3>Drought Stress</h3>
-          <p>Higher temperatures mean more evaporation and more frequent droughts. Many temperate perennials that once thrived now need supplemental irrigation.</p>
-        </div>
-
-        <div class="consequence-card">
-          <div class="consequence-icon">
-            <img src="thermometer.png" alt="Thermometer" class="consequence-img">
-          </div>
-          <h3>Chilling Disruption</h3>
-          <p>Cold-climate flowers like bluebells and crocuses need a chilling period to bloom. Milder winters make these cues increasingly unreliable.</p>
-        </div>
-
-      </div>
+      </section>
     </div>
-  </section>
 
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="data.js"></script>
-<script src="script.js"></script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
