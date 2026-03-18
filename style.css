@@ -1,0 +1,308 @@
+/* ═══════════════════════════════════════════════════════════════════
+   GARDENS IN A WARMING WORLD — Retro Cartoon Botanical v4
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root {
+  --cream:        #faf6f0;
+  --beige:        #f5efe0;
+  --parchment:    #ede0c8;
+  --warm-white:   #fffdf8;
+  --ink:          #1a1208;
+  --brown:        #5c3d1e;
+  --sage:         #7a8c6e;
+  --gold:         #c4922a;
+  --dusty-blue:   #7090a0;
+  --muted-red:    #a84040;
+  --retro-red:    #e8453c;
+  --retro-orange: #f4a623;
+
+  --ground-temperate:  #6b9e6b;
+  --ground-tropical:   #e07c40;
+  --ground-temp-trop:  #c4b030;
+  --ground-cold:       #6090b8;
+  --ground-desert:     #c89050;
+
+  --border: rgba(92,61,30,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #eef5e8;
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2 { font-family: 'Fredoka One', cursive; line-height: 1.1; }
+
+.display-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--ink);
+}
+.display-subtitle {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-style: italic; color: var(--brown);
+}
+.section-label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.8rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--sage);
+}
+p { font-family: 'Nunito', sans-serif; font-size: 1rem; color: var(--brown); max-width: 640px; }
+
+.scroll-container { width: 100%; }
+
+section {
+  min-height: 100vh; width: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 40px; position: relative;
+}
+
+/* Checker strip */
+.checker-strip {
+  position: absolute; left: 0; right: 0; height: 16px; z-index: 3; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg,
+    rgba(26,18,8,0.18) 0px, rgba(26,18,8,0.18) 16px,
+    transparent 16px, transparent 32px);
+}
+.checker-strip.top { top: 0; }
+.checker-strip.bottom { bottom: 0; }
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════════════ */
+#section-hero {
+  background: var(--warm-white);
+  background-image:
+    radial-gradient(circle at 12% 85%, rgba(196,146,42,0.10) 0%, transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(107,158,107,0.10) 0%, transparent 40%);
+  text-align: center;
+}
+.retro-badge {
+  display: inline-block; background: var(--ink); color: var(--warm-white);
+  font-family: 'Fredoka One', cursive; font-size: 0.72rem;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 5px 18px; border-radius: 100px; margin-bottom: 20px;
+  opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards;
+}
+.hero-title { opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards; margin-bottom: 14px; }
+.hero-title em { color: var(--retro-red); font-style: normal; }
+.hero-subtitle { opacity: 0; animation: fadeUp 0.9s ease 0.7s forwards; margin: 0 auto 36px; }
+.scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp 1s ease 1.3s forwards;
+  color: var(--sage); font-family: 'Fredoka One', cursive; font-size: 0.8rem;
+}
+.scroll-cue-arrow {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--sage), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   GARDEN
+   ══════════════════════════════════════════════════════════════════ */
+#section-garden {
+  background: #eef5e8;
+  background-image:
+    linear-gradient(rgba(60,90,40,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60,90,40,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding: 80px 20px 60px;
+  min-height: auto;
+}
+#section-garden .section-header { text-align: center; margin-bottom: 18px; }
+#section-garden h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 6px 0; }
+#section-garden .intro-text { font-size: 0.95rem; max-width: 520px; margin: 0 auto 8px; text-align: center; }
+
+/* The single SVG garden container */
+#garden-svg-container {
+  width: 100%; max-width: 1160px;
+  margin: 0 auto; position: relative; z-index: 2;
+}
+#garden-svg { width: 100%; overflow: visible; display: block; }
+
+/* Climate zone band labels */
+.zone-label-bg {
+  rx: 8; ry: 8;
+}
+
+/* Flower groups */
+.flower-group { cursor: pointer; }
+
+/* ── Hover sway: pure D3 driven, no CSS animation glitch ── */
+/* We use a JS requestAnimationFrame loop instead of CSS animation */
+
+/* Tooltip */
+#flower-tooltip {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 1000;
+  opacity: 0; transform: translateY(8px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#flower-tooltip.visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.tooltip-card {
+  background: var(--warm-white); border: 2.5px solid var(--ink);
+  border-radius: 16px; padding: 16px 20px; min-width: 215px; max-width: 265px;
+  box-shadow: 4px 4px 0 var(--ink); position: relative;
+}
+.tooltip-close {
+  position: absolute; top: 10px; right: 12px;
+  background: var(--ink); border: none; cursor: pointer;
+  font-size: 0.75rem; color: var(--warm-white); line-height: 1;
+  padding: 3px 8px; border-radius: 100px;
+  font-family: 'Fredoka One', cursive; transition: background 0.15s;
+}
+.tooltip-close:hover { background: var(--retro-red); }
+.tooltip-flower-icon { font-size: 2rem; display: block; margin-bottom: 3px; }
+.tooltip-name { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: var(--ink); margin-bottom: 3px; }
+.tooltip-climate-badge {
+  display: inline-block; font-family: 'Fredoka One', cursive;
+  font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 10px; border-radius: 100px; border: 1.5px solid currentColor; margin-bottom: 10px;
+}
+.tooltip-facts { list-style: none; font-size: 0.83rem; color: var(--brown); display: flex; flex-direction: column; gap: 4px; }
+.tooltip-facts li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding-bottom: 3px; }
+.tooltip-facts li:last-child { border-bottom: none; }
+.fact-label { opacity: 0.6; font-size: 0.76rem; }
+.fact-value  { font-weight: 700; text-align: right; font-size: 0.8rem; }
+.tooltip-uses { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.use-tag { font-size: 0.66rem; padding: 2px 8px; border-radius: 100px; background: var(--parchment,#ede0c8); color: var(--brown); border: 1.5px solid var(--border); font-family: 'Fredoka One', cursive; }
+
+.hover-hint { text-align: center; font-family: 'Fredoka One', cursive; font-size: 0.82rem; color: var(--sage); margin-top: 10px; animation: gentlePulse 3s ease-in-out infinite; }
+
+/* ══════════════════════════════════════════════════════════════════
+   CHART
+   ══════════════════════════════════════════════════════════════════ */
+#section-chart { background: var(--parchment); }
+#section-chart .content-col { max-width: 860px; }
+#section-chart h2 { font-size: clamp(1.8rem,3.5vw,2.8rem); text-align:center; margin:8px 0 12px; }
+#section-chart .chart-intro { text-align:center; margin:0 auto 28px; }
+#temp-chart-svg { width:100%; overflow:visible; }
+.axis path, .axis line { stroke: var(--border); }
+.axis text { fill: var(--brown); font-family:'Nunito',sans-serif; font-size:12px; }
+.chart-line { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.zero-line { stroke:var(--border); stroke-width:1; stroke-dasharray:4 4; }
+.area-fill { opacity:0.12; }
+.chart-annotation { font-family:'Nunito',sans-serif; font-style:italic; font-size:12px; fill:var(--brown); }
+
+/* ══════════════════════════════════════════════════════════════════
+   SLIDER
+   ══════════════════════════════════════════════════════════════════ */
+#section-slider {
+  background: var(--warm-white);
+  background-image:
+    linear-gradient(rgba(92,61,30,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92,61,30,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding: 80px 20px;
+}
+#section-slider .section-header { text-align:center; margin-bottom:18px; }
+#section-slider h2 { font-size:clamp(1.8rem,3.5vw,2.8rem); margin:8px 0; }
+
+.year-display { text-align:center; margin-bottom:18px; }
+.year-number { font-family:'Fredoka One',cursive; font-size:clamp(3.5rem,8vw,6rem); color:var(--ink); line-height:1; transition:color 0.5s ease; }
+.year-anomaly { font-family:'Nunito',sans-serif; font-size:1.1rem; font-style:italic; color:var(--brown); transition:color 0.5s ease; margin-top:2px; }
+.year-anomaly.hot  { color:var(--muted-red); }
+.year-anomaly.cool { color:var(--dusty-blue); }
+
+.slider-wrapper { max-width:680px; margin:0 auto 32px; padding:0 10px; }
+.slider-track-labels { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--sage); font-family:'Fredoka One',cursive; margin-bottom:8px; }
+
+#year-slider {
+  width:100%; -webkit-appearance:none; appearance:none;
+  height:6px; border-radius:6px;
+  background:linear-gradient(to right,var(--dusty-blue),var(--gold),var(--muted-red));
+  outline:none; cursor:pointer; border:2px solid var(--ink);
+}
+#year-slider::-webkit-slider-thumb {
+  -webkit-appearance:none; width:24px; height:24px; border-radius:50%;
+  background:var(--warm-white); border:2.5px solid var(--ink); cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+}
+#year-slider::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background:var(--warm-white); border:2.5px solid var(--ink); }
+
+#slider-svg-container { width:100%; max-width:1160px; margin:0 auto; }
+#slider-svg { width:100%; overflow:visible; display:block; }
+
+.stress-bar-container { max-width:640px; margin:22px auto 0; display:flex; flex-direction:column; gap:8px; }
+.stress-bar-row { display:flex; align-items:center; gap:10px; font-size:0.8rem; font-family:'Fredoka One',cursive; color:var(--brown); }
+.stress-label { width:150px; text-align:right; flex-shrink:0; }
+.stress-bar-track { flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden; border:1.5px solid rgba(92,61,30,0.15); }
+.stress-bar-fill  { height:100%; border-radius:4px; transition:width 0.6s ease; width:0%; }
+.stress-pct { width:38px; font-size:0.72rem; opacity:0.7; }
+
+/* ══════════════════════════════════════════════════════════════════
+   CONSEQUENCES
+   ══════════════════════════════════════════════════════════════════ */
+#section-consequences {
+  background:var(--beige);
+  background-image: linear-gradient(rgba(92,61,30,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(92,61,30,0.03) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+#section-consequences h2 { font-size:clamp(1.8rem,3.5vw,2.8rem); text-align:center; margin:8px 0 12px; }
+.consequences-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; max-width:900px; margin:26px auto 0; }
+.consequence-card {
+  background:var(--warm-white); border:2.5px solid var(--ink); border-radius:16px;
+  padding:22px 20px; box-shadow:3px 3px 0 var(--ink);
+  opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.consequence-card.visible { opacity:1; transform:translateY(0); }
+.consequence-card:hover { transform:translateY(-3px); box-shadow:5px 5px 0 var(--ink); transition:box-shadow 0.15s, transform 0.15s; }
+/* ICON = emoji-style focus (no box) */
+/* ICON container */
+.consequence-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+
+  /* constrain the visible area */
+  width: 140px;
+  height: 140px;
+  margin-left: auto;
+  margin-right: auto;
+
+  overflow: hidden; /* THIS is key */
+}
+
+.consequence-img {
+  width: 300px;   /* make image huge */
+  height: 300px;
+  object-fit: contain;
+
+  transform: scale(1.6); /* zoom into the center */
+}
+
+/* hover pop */
+.consequence-card:hover .consequence-img {
+  transform: scale(1.15);
+}
+.consequence-card h3 { font-family:'Fredoka One',cursive; font-size:1.05rem; margin-bottom:6px; color:var(--ink); }
+.consequence-card p { font-size:0.88rem; line-height:1.6; color:var(--brown); max-width:none; }
+.source-note { text-align:center; font-size:0.72rem; color:var(--sage); font-style:italic; margin-top:34px; }
+
+/* ══════════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════════════════════════ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);} }
+@keyframes scrollPulse { 0%,100%{opacity:0.5;}50%{opacity:1;} }
+@keyframes gentlePulse { 0%,100%{opacity:0.5;}50%{opacity:1;} }
+
+.fade-in-section { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.fade-in-section.is-visible { opacity:1; transform:translateY(0); }
+
+@media(max-width:700px){
+  section{padding:60px 16px;}
+  .consequences-grid{grid-template-columns:1fr;}
+  .stress-label{width:110px;font-size:0.72rem;}
+}
